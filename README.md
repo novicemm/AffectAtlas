@@ -9,6 +9,10 @@ expressions, facial action units and valence-arousal.
 [Model weights on Hugging Face](https://huggingface.co/cheint/affect-atlas)
 
 <p align="center">
+  <img src="assets/demo.gif" width="100%" alt="AffectAtlas demo">
+</p>
+
+<p align="center">
   <img src="assets/pipeline.png" width="100%" alt="Overview of AffectAtlas">
 </p>
 
