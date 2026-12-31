@@ -47,18 +47,17 @@ qualitative, cross-dataset, ablation and user-study evaluations show that Affect
 affect alignment, visual quality, and overall perceptual realism compared to state-of-the-art methods.*
 
 ## 💻 Overview
-<div align="center">
-  <img src="assets/pipeline.png" width="800" alt="overview></img>
-  <br>
-</div>
-<br>
+### Overall structure of AffectAtlas
 
-<div align="center">
-  <img src="assets/atlas.png" width="800" alt="Neuro-symbolic affect modeling framework"></img>
-  <br>
-</div>
-<br>
+<p align="center">
+  <img src="assets/pipeline.png" width="700" alt="Overall structure of AffectAtlas">
+</p>
 
+### Neuro-symbolic affect modeling framework
+
+<p align="center">
+  <img src="assets/atlas.png" width="700" alt="Neuro-symbolic affect modeling framework">
+</p>
 
 ## ⚙️ Installation
 
@@ -110,17 +109,16 @@ python inference.py \
 
 The video is saved as `outputs/<image name>_<audio name>.mp4`.
 
-For several videos, list the pairs in `configs/inference.yaml` and run `python inference.py`:
+For several videos, list the pairs in `configs/inference.yaml` and run `python inference.py`.
 
 
 
-## Affect atlas
+## Affect Atlas Construction (Optional)
 
-`atlas/` contains the mappings between expressions, action units and valence-arousal. The estimated statistics are in
-`atlas/priors/`. Run these commands from the root of the repository.
+This section is only needed if you want to build or adapt your own Affect Atlas. It is not required for inference or video generation, as the pretrained model already includes the required affect prediction components. To build your own atlas, run the following commands:
 
 ```bash
-# Optional: estimate the statistics from your own annotations
+# Estimate the statistics from your own annotations
 python -m atlas.build_atlas --csv affect_annotations.csv --out_dir my_priors
 
 # Train the residual adapters on per-frame labels, one .jsonl file per video
@@ -131,15 +129,11 @@ python -m atlas.generate_affect_tokens --labels_dir path/to/labels \
     --checkpoint outputs/atlas/atlas_adapters_best.pt --out_dir outputs/affect_tokens
 ```
 
-To use your own statistics, add `--priors_dir my_priors` to the last two commands. The columns of the CSV file are listed in
-`atlas/build_atlas.py`, and the label format is read by `read_clip` in `atlas/dataset.py`.
 
 ## Acknowledgements
 
-This code builds on [MEMO](https://github.com/memoavatar/memo) (Apache License 2.0). We also thank the authors of
-[diffusers](https://github.com/huggingface/diffusers), [wav2vec 2.0](https://huggingface.co/facebook/wav2vec2-base-960h),
-[emotion2vec](https://github.com/ddlBoJack/emotion2vec), [InsightFace](https://github.com/deepinsight/insightface) and
-[audio-separator](https://github.com/nomadkaraoke/python-audio-separator). Their models and code keep their own licences.
+We would like to thank the contributors to the [MEMO](https://github.com/memoavatar/memo), [Hallo](https://github.com/fudan-generative-vision/hallo), and [AnimateAnyone](https://github.com/HumanAIGC/AnimateAnyone) repositories for sharing their work and making it publicly available.
+
 
 ## Citation
 
