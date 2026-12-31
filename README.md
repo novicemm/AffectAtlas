@@ -1,24 +1,40 @@
 # AffectAtlas
 
-**[ICLR 2027] AffectAtlas: Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation**
+<h1 align="center">[ICLR 2027] AffectAtlas: Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation</h1>
+<div align="center">
+    <a href="https://scholar.google.com/citations?user=NRUvavAAAAAJ" target="_blank">Phyo Thet Yee</a><sup>1</sup>&emsp;
+    <a href="https://scholar.google.com/citations?user=360Gmc0AAAAJ" target="_blank">Dimitrios Kollias</a><sup>2</sup>&emsp;
+    <a href="https://scholar.google.com/citations?user=Kl7JFTgAAAAJ" target="_blank">Sudeepta Mishra</a><sup>1</sup>&emsp;
+    <a href="https://scholar.google.com/citations?user=ypusncAAAAAJ" target="_blank">Abhinav Dhall</a><sup>3</sup>
+</div>
 
+<br>
 
-AffectAtlas generates a talking-face video from one reference image and a speech recording. It represents emotion with
-expressions, facial action units and valence-arousal.
+<div align="center">
+<div class="is-size-5 publication-authors" style="margin-top: 1rem;">
+          <span class="author-block"><sup>1</sup>Indian Institute of Technology Ropar,</span>
+          <span class="author-block"><sup>2</sup>Queen Mary University of London,</span>
+          <span class="author-block"><sup>3</sup>Monash University</span>
+</div>
+</div>
 
-[Model weights on Hugging Face](https://huggingface.co/cheint/affect-atlas)
+<br>
 
+<div align="center">
+    <a href=""><img src="https://img.shields.io/badge/Project-Page-blue"></a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="https://huggingface.co/cheint/affect-atlas/tree/main"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow"></a>
+    &nbsp;&nbsp;&nbsp;
+    <a href=""><img src="https://img.shields.io/badge/Paper-Arxiv-red"></a>
+</div>
+
+<br>
 <p align="center">
   <img src="assets/demo.gif" width="100%" alt="AffectAtlas demo">
 </p>
 
-<p align="center">
-  <img src="assets/pipeline.png" width="100%" alt="Overview of AffectAtlas">
-</p>
-
-*Overview of AffectAtlas.*
-
-**Abstract**: *Audio-driven talking-face generation has made substantial progress in visual fidelity, identity preservation,
+## 🎏 Abstract
+Audio-driven talking-face generation has made substantial progress in visual fidelity, identity preservation,
 and lip synchronization. However, existing methods often treat emotion as a weak or isolated conditioning signal, leading to
 facial behaviour that is visually plausible but affectively inconsistent with speech. We propose AffectAtlas, a neuro-symbolic
 affect modeling framework for emotion-consistent talking-face generation. We model affect as a structured system over three
@@ -30,58 +46,60 @@ inject the refined representations into a diffusion-based generator via an emoti
 qualitative, cross-dataset, ablation and user-study evaluations show that AffectAtlas improves emotion fidelity, temporal
 affect alignment, visual quality, and overall perceptual realism compared to state-of-the-art methods.*
 
-<p align="center">
-  <img src="assets/atlas.png" width="100%" alt="Neuro-symbolic affect modeling framework">
-</p>
+## 💻 Overview
+<div align="center">
+  <img src="assets/pipeline.png" width="800" alt="overview></img>
+  <br>
+</div>
+<br>
 
-*Neuro-symbolic affect modeling framework.*
+<div align="center">
+  <img src="assets/atlas.png" width="800" alt="Neuro-symbolic affect modeling framework"></img>
+  <br>
+</div>
+<br>
 
-## Sample Results
 
-| Result 1 | Result 2 |
-|:---:|:---:|
-| <video src="VIDEO_LINK_1" controls width="100%"></video> | <video src="VIDEO_LINK_2" controls width="100%"></video> |
+## ⚙️ Installation
 
-| Result 3 | Result 4 |
-|:---:|:---:|
-| <video src="VIDEO_LINK_3" controls width="100%"></video> | <video src="VIDEO_LINK_4" controls width="100%"></video> |
-
-| Result 5 | Result 6 |
-|:---:|:---:|
-| <video src="VIDEO_LINK_5" controls width="100%"></video> | <video src="VIDEO_LINK_6" controls width="100%"></video> |
-
-## Installation
-
+- System requirement: Ubuntu 20.04/Ubuntu 22.04, CUDA-compatible GPU, python 3.10
+- Tested GPUs: A100
+  
 ```bash
+git clone https://github.com/novicemm/AffectAtlas.git
+cd AffectAtlas
 conda create -n affectatlas python=3.10 -y
 conda activate affectatlas
 conda install -c conda-forge ffmpeg -y
 pip install -r requirements.txt
 ```
 
-## Model weights
 
-Put all model weights in the `checkpoints` folder:
+## Model weights
+The required model weights are downloaded automatically from [Hugging Face](https://huggingface.co/cheint/affect-atlas) the first time you run inference.py. No additional setup is required.
+
+Alternatively, if you prefer to download the weights manually, run:
 
 ```bash
 huggingface-cli download cheint/affect-atlas --local-dir checkpoints
 ```
+Then, specify the local checkpoint directory in configs/inference.yaml:
+```yaml
+weights: ./checkpoints
+```
 
-Then set `weights: ./checkpoints` in `configs/inference.yaml`. If you skip this step, `inference.py` downloads the weights
-automatically on the first run.
-
-The folder contains:
+The directory structure should look like this:
 
 ```
 checkpoints/
-├── affect-atlas/            
-├── audio2affect_student.pt  
-└── misc/                    
+├── affect-atlas/              
+├── audio2affect_student.pt    
+└── misc/                      
 ```
 
 
-## Inference
 
+## Inference
 
 ```bash
 python inference.py \
