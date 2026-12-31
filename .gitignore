@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Weights, data and results
+/checkpoints/
+/weights/
+/data/
+/outputs*/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.npz
+
+# Logs and temporary files
+*.log
+*.out
+*.err
+*TEMP_MPY*
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/
