@@ -74,7 +74,7 @@ pip install -r requirements.txt
 ```
 
 
-## Model weights
+## 📥 Model weights
 The required model weights are downloaded automatically from [Hugging Face](https://huggingface.co/cheint/affect-atlas) the first time you run inference.py. No additional setup is required.
 
 Alternatively, if you prefer to download the weights manually, run:
@@ -98,7 +98,7 @@ checkpoints/
 
 
 
-## Inference
+##  🎮 Inference
 
 ```bash
 python inference.py \
@@ -130,12 +130,13 @@ python -m atlas.generate_affect_tokens --labels_dir path/to/labels \
 ```
 
 
-## Acknowledgements
+## 🤗 Acknowledgements
 
 We would like to thank the contributors to the [MEMO](https://github.com/memoavatar/memo), [Hallo](https://github.com/fudan-generative-vision/hallo), and [AnimateAnyone](https://github.com/HumanAIGC/AnimateAnyone) repositories for sharing their work and making it publicly available.
 
 
-## Citation
+## 📝 Citation
+If you find our work helpful, please consider citing the paper:
 
 ```bibtex
 @inproceedings{affectatlas2027,
