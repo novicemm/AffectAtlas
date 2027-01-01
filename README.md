@@ -21,7 +21,7 @@
 <br>
 
 <div align="center">
-    <a href=""><img src="https://img.shields.io/badge/Project-Page-blue"></a>
+    <a href="https://novicemm.github.io/AffectAtlas-ProjectPage/"><img src="https://img.shields.io/badge/Project-Page-blue"></a>
     &nbsp;&nbsp;&nbsp;
     <a href="https://huggingface.co/cheint/affect-atlas/tree/main"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow"></a>
     &nbsp;&nbsp;&nbsp;
