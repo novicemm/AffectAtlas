@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="AffectAtlas: Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation.">
+  <meta name="keywords" content="AffectAtlas, talking face generation, neuro-symbolic, affect modeling, emotion, diffusion">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AffectAtlas: Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation</title>
+
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title" style="font-weight:700;"><b>AffectAtlas</b></h1>
+          <h2 class="title is-3 publication-title" style="font-size:2.1rem;">Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation</h2>
+          
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="">Phyo Thet Yee</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/view/dimitrioskollias/home?authuser=0">Dimitrios Kollias</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="">Sudeepta Mishra</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://research.monash.edu/en/persons/abhinav-dhall">Abhinav Dhall</a><sup>3</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Indian Institute of Technology Ropar,</span>
+            <span class="author-block"><sup>2</sup>Queen Mary University of London,</span>
+            <span class="author-block"><sup>3</sup>Monash University</span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top:0.5rem;"><b>Accepted at ICLR 2027</b></div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/pdf/2011.12948"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span> -->
+              <!-- TODO: replace "#" below with the arXiv link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/novicemm/AffectAtlas"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>GitHub</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/cheint/affect-atlas/tree/main"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">&#129303;</span>
+                  <span>Model</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser. -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay controls loop playsinline style="display: block; width: 100%;">
+        <source src="./static/videos/teaser.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+          Audio-driven talking-face generation has made substantial progress in visual fidelity, identity preservation,
+          and lip synchronization. However, existing methods often treat emotion as a weak or isolated conditioning signal,
+          leading to facial behaviour that is visually plausible but affectively inconsistent with speech. We propose
+          <i>AffectAtlas</i>, a neuro-symbolic affect modeling framework for emotion-consistent talking-face generation.
+          We model affect as a structured system over three complementary representations: expressions, action units,
+          valence-arousal. We first construct a probabilistic affect atlas that captures bidirectional relationships among
+          these affect spaces. We then introduce a teacher-guided atlas adaptation mechanism to adapt the atlas to
+          talking-face data while preserving its structured prior. Finally, we incorporate differentiable neuro-symbolic
+          rules to enforce psychologically meaningful consistency among the three affect spaces, and inject the refined
+          representations into a diffusion-based generator via an emotion-aware A/V module. Extensive quantitative,
+          qualitative, cross-dataset, ablation and user-study evaluations show that <i>AffectAtlas</i> improves emotion
+          fidelity, temporal affect alignment, visual quality, and overall perceptual realism compared to
+          state-of-the-art methods.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+
+    <!-- Model Pipeline. -->
+      <br />
+      <h2 class="title is-3 is-centered has-text-centered">Overview</h2>
+      <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body has-text-centered">
+          <img src="./static/images/pipeline.png"
+              alt="Training and inference pipelines of AffectAtlas"
+              style="width: 700px; max-width: 100%; height: auto;" />
+            <p style="text-align: justify; margin-top: 1rem;"><b>Overview of AffectAtlas.</b>
+              (a) In training, expressions (EXP), action units (AU), and valence-arousal (VA) from the input video are refined
+              by AffectAtlas and the neuro-symbolic module, and the Diffusion U-Net generates videos conditioned on affect tokens,
+              reference image, and audio. (b) In inference, Audio2Affect predicts affect tokens directly from audio for emotion
+              representation. (c) The emotion-aware audio-visual module fuses visual, audio, and affect features for accurate
+              lip-sync and emotion-consistent expressions. (d) Audio2Affect learns to predict audio-based affect tokens matching
+              those from the video-based AffectAtlas teacher.</p>
+        </div>
+      </div>
+     </section>
+
+    <!-- Affect Atlas. -->
+      <br />
+      <h2 class="title is-3 is-centered has-text-centered">Neuro-Symbolic Affect Modeling</h2>
+      <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body has-text-centered">
+          <img src="./static/images/atlas.png"
+              alt="Offline affect atlas, teacher-guided adaptation, and neuro-symbolic affect consistency"
+              style="width: 700px; max-width: 100%; height: auto;" />
+            <p style="text-align: justify; margin-top: 1rem;"><b>Overview of the neuro-symbolic affect modeling framework.</b>
+              (a) The offline affect atlas learns bidirectional probabilistic mappings among EXP, AU, and VA. (b) Teacher-guided
+              atlas adaptation adapts the affect prior to the talking-face domain. One affect space is randomly chosen, mapped to
+              the others through the frozen atlas, and refined with residual corrections using cross-teacher alignment and cycle
+              consistency losses. (c) Neuro-symbolic affect consistency applies differentiable fuzzy logic rules to refine
+              semantically consistent affect representations.</p>
+        </div>
+      </div>
+     </section>
+    <!--/ Affect Atlas. -->
+  </div>
+</section>
+
+<!-- Results. -->
+<section class="section video-section">
+  <div class="container video-wide">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <p class="section-note">Given a single reference image and a speech audio clip, AffectAtlas generates a talking-face video with synchronized lip movements, natural head motion, and facial expressions that reflect the emotional content of the speech.</p>
+    <div class="video-grid">
+      <video controls playsinline preload="metadata" aria-label="Results 1" src="./static/videos/normal/result1.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 2" src="./static/videos/normal/result2.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 3" src="./static/videos/normal/result3.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 4" src="./static/videos/normal/result4.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 5" src="./static/videos/normal/result5.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 6" src="./static/videos/normal/result6.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 7" src="./static/videos/normal/result8.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 8" src="./static/videos/normal/result9.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Results 9" src="./static/videos/normal/result10.mp4#t=0.001"></video>
+    </div>
+  </div>
+</section>
+
+<!-- Emotion Consistency. -->
+<section class="section video-section">
+  <div class="container video-wide">
+    <h2 class="title is-3 has-text-centered">Emotion Consistency</h2>
+    <p class="section-note">These examples highlight how AffectAtlas captures changes in emotional content from speech and generates corresponding facial expressions.</p>
+    <div class="video-grid">
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 1" src="./static/videos/emo/emo2.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 2" src="./static/videos/emo/emo3.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 3" src="./static/videos/emo/emo4.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 4" src="./static/videos/emo/emo5.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 5" src="./static/videos/emo/emo6.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 6" src="./static/videos/emo/emo7.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 7" src="./static/videos/emo/emo8.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 8" src="./static/videos/emo/emo9.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Emotion Consistency 9" src="./static/videos/emo/emo10.mp4#t=0.001"></video>
+    </div>
+  </div>
+</section>
+
+<!-- Fast Speech. -->
+<section class="section video-section">
+  <div class="container video-wide">
+    <h2 class="title is-3 has-text-centered">Fast Speech</h2>
+    <p class="section-note">
+
+Rapid speech requires precise and fast mouth movements. These examples show how AffectAtlas maintains lip synchronization while generating natural facial expressions during fast speech.</p>
+    <div class="video-grid">
+      <video controls playsinline preload="metadata" aria-label="Fast Speech 1" src="./static/videos/fast/fast1.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Fast Speech 2" src="./static/videos/fast/fast2.mp4#t=0.001"></video>
+      <video controls playsinline preload="metadata" aria-label="Fast Speech 3" src="./static/videos/fast/fast3.mp4#t=0.001"></video>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison. -->
+<section class="section video-section">
+  <div class="container video-wide">
+    <h2 class="title is-3 has-text-centered">Comparison with State-of-the-Art Methods</h2>
+    <p class="section-note">We compare AffectAtlas with seven methods on HDTF, VFHQ, MEAD, and RAVDESS. The ground truth is shown on the left. Use the arrows to see more examples.</p>
+    <div class="video-slider">
+      <button class="slider-arrow" data-step="-1" aria-label="Previous comparison">&#10094;</button>
+      <div class="slides">
+        <figure class="slide is-current">
+          <figcaption>HDTF</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Comparison on HDTF" src="./static/videos/comparison/comparison1.mp4#t=0.001"></video>
+        </figure>
+        <figure class="slide">
+          <figcaption>VFHQ</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Comparison on VFHQ" src="./static/videos/comparison/comparison2.mp4#t=0.001"></video>
+        </figure>
+        <figure class="slide">
+          <figcaption>MEAD</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Comparison on MEAD" src="./static/videos/comparison/comaprison3.mp4#t=0.001"></video>
+        </figure>
+        <figure class="slide">
+          <figcaption>RAVDESS</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Comparison on RAVDESS" src="./static/videos/comparison/comparison4.mp4#t=0.001"></video>
+        </figure>
+        <figure class="slide">
+          <figcaption>RAVDESS</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Comparison on RAVDESS" src="./static/videos/comparison/comparison5.mp4#t=0.001"></video>
+        </figure>
+      </div>
+      <button class="slider-arrow" data-step="1" aria-label="Next comparison">&#10095;</button>
+    </div>
+    <div class="slider-dots"></div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{yee2027affectatlas,
+  title={AffectAtlas: Structured Neuro-Symbolic Affect Modeling for Emotionally Consistent Talking Face Generation},
+  author={Yee, Phyo Thet and Kollias, Dimitrios and Mishra, Sudeepta and Dhall, Abhinav},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
+}
+</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <!-- <div class="content has-text-centered">
+      <a class="icon-link"
+         href="./static/videos/nerfies_paper.pdf">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div> -->
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This project page was created with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">
+            Project Page Template </a>, adapted from <a
+              href="https://github.com/nerfies/nerfies.github.io">NERFies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
