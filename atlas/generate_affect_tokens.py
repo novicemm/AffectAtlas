@@ -1,10 +1,8 @@
 import argparse
 import glob
 import os
-
 import torch
 import torch.nn.functional as F
-
 from .dataset import read_clip
 from .frozen_atlas import AUS, EXPRESSIONS, PRIORS
 from .joint_adapter import JointAffectAdapter
