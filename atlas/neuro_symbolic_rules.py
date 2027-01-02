@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-
 from .frozen_atlas import AUS, EXPRESSIONS
 
 
@@ -44,7 +43,7 @@ class NeuroSymbolicRules(nn.Module):
         def add(group, name, weight, x, y):
             out.append((group, name, weight, IMPLY(x, y)))
 
-        # Table 8: EXP -> AU (34)
+      
         singles = {"Happy": (12, 6), "Anger": (4, 5, 7, 23), "Sad": (1, 4, 15, 17), "Disgust": (9, 10),
                    "Surprise": (1, 2, 5, 26), "Fear": (1, 2, 4, 5, 20)}
         for k, ids in singles.items():
