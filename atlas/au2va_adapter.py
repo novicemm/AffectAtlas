@@ -7,7 +7,7 @@ from .residual_adapter import ResidualAdapter
 class AUToVA(nn.Module):
     def __init__(self, atlas, hidden=16):
         super().__init__()
-        self.atlas = [atlas]  # in a list: the frozen atlas is shared and not a sub-module
+        self.atlas = [atlas]  
         self.adapter = ResidualAdapter(2, hidden, norm_input=False)
 
     def base(self, x):
