@@ -1,5 +1,4 @@
 from typing import Any, Dict, Optional
-
 import torch
 from diffusers.models.attention import (
     AdaLayerNorm,
@@ -10,7 +9,6 @@ from diffusers.models.attention import (
 from diffusers.models.embeddings import SinusoidalPositionalEmbedding
 from einops import rearrange
 from torch import nn
-
 from affatlas.models.attention_processor import Attention as CustomAttention
 from affatlas.models.attention_processor import JointAttnProcessor2_0
 
@@ -71,7 +69,6 @@ class BasicTransformerBlock(nn.Module):
         super().__init__()
         self.only_cross_attention = only_cross_attention
         self.is_final_block = is_final_block
-
         self.use_ada_layer_norm_zero = (num_embeds_ada_norm is not None) and norm_type == "ada_norm_zero"
         self.use_ada_layer_norm = (num_embeds_ada_norm is not None) and norm_type == "ada_norm"
         self.use_ada_layer_norm_single = norm_type == "ada_norm_single"
@@ -93,7 +90,6 @@ class BasicTransformerBlock(nn.Module):
         else:
             self.pos_embed = None
 
-        # Define 3 blocks. Each block has its own normalization layer.
         # 1. Self-Attn
         if self.use_ada_layer_norm:
             self.norm1 = AdaLayerNorm(dim, num_embeds_ada_norm)
@@ -170,7 +166,7 @@ class BasicTransformerBlock(nn.Module):
         cross_attention_kwargs: Dict[str, Any] = None,
         class_labels: Optional[torch.LongTensor] = None,
     ) -> torch.FloatTensor:
-        # Notice that normalization is always applied before the real computation in the following blocks.
+       
         # 0. Self-Attention
         batch_size = hidden_states.shape[0]
 
