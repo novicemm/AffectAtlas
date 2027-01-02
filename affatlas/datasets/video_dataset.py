@@ -1,7 +1,6 @@
 import json
 import random
 from pathlib import Path
-
 import librosa
 import numpy as np
 import torch
@@ -9,7 +8,6 @@ from decord import VideoReader
 from torch.utils.data import Dataset
 from torchvision import transforms
 from transformers import Wav2Vec2FeatureExtractor
-
 from affatlas.models.wav2vec import Wav2VecModel
 
 
@@ -42,7 +40,6 @@ class VideoDataset(Dataset):
                 self.metadata.append(json.loads(line))
         self.metadata = self.metadata[start:end]
         self.length = len(self.metadata)
-
         self.pixel_transforms = transforms.Compose(
             [
                 transforms.Resize(self.img_size[0], antialias=True),
@@ -58,7 +55,6 @@ class VideoDataset(Dataset):
 
     @staticmethod
     def _vocals_path(audio_emb_path: str) -> Path:
-        # <root>/audio_emb/<stem>.pt -> <root>/vocals/<stem>-raw_(Vocals)_Kim_Vocal_2.wav
         p = Path(audio_emb_path)
         return p.parent.parent / "vocals" / f"{p.stem}-raw_(Vocals)_Kim_Vocal_2.wav"
 
@@ -72,10 +68,6 @@ class VideoDataset(Dataset):
         return torch.stack(out.hidden_states[1:], dim=1).squeeze(0).permute(1, 0, 2).contiguous()  # (T, 12, 768)
 
     def _align_by_frame_idx(self, emo_dict: dict, video_length: int) -> dict:
-        """
-        If stored tensors length T != video_length, but frame_idx exists, align into full length arrays.
-        Missing frames -> zeros (emo) and -1 (expr).
-        """
         if "frame_idx" not in emo_dict:
             return emo_dict
 
@@ -86,7 +78,6 @@ class VideoDataset(Dataset):
 
         out = dict(emo_dict)
 
-        # align emo
         if "emo" in emo_dict and emo_dict["emo"] is not None:
             emo = emo_dict["emo"]
             if not torch.is_tensor(emo):
@@ -105,7 +96,6 @@ class VideoDataset(Dataset):
         video_path = video_info["video"]
         face_emb_path = video_info["face_emb"]
         audio_emb_path = video_info["audio_emb"]
-
         video_reader = VideoReader(video_path)
         video_length = len(video_reader)
 
