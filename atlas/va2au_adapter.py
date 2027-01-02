@@ -1,8 +1,6 @@
 """VA -> AU: sum over e of p(au | e) p(e | va), corrected in logit space."""
 import torch.nn as nn
-
 from .residual_adapter import ResidualAdapter, logit
-
 
 class VAToAU(nn.Module):
     def __init__(self, atlas, hidden=32):
