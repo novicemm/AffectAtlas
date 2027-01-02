@@ -3,11 +3,9 @@ import json
 import os
 import random
 import time
-
 import numpy as np
 import torch
 import torch.nn.functional as F
-
 from .dataset import load_streams
 from .frozen_atlas import EXPRESSIONS, PRIORS
 from .joint_adapter import JointAffectAdapter
@@ -87,7 +85,7 @@ def main():
     p.add_argument("--lambda_logic", type=float, default=0.002)
     p.add_argument("--val_ratio", type=float, default=0.05, help="share of clips held out")
     p.add_argument("--limit_clips", type=int, default=0)
-    p.add_argument("--max_steps", type=int, default=0, help="stop early (test)")
+    p.add_argument("--max_steps", type=int, default=0)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
