@@ -1,23 +1,13 @@
-"""Stage 1: estimate the offline atlas from affect datasets.
-
-Input: one CSV row per image with the columns Expression (Anger ... Surprise), Valence, Arousal (in [-1, 1]) and
-AU1 ... AU26 (0/1). Output (in --out_dir): p_e.json, mrf_p_au_given_e.json, p_au_given_e.json,
-va_given_e.json, va_given_au.json, va_given_au_pair.json, au_pairs.csv.
-
-python -m atlas.build_atlas --csv affect_annotations.csv
-"""
 import argparse
 import json
 import os
 import warnings
-
 import networkx as nx
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 from sklearn.linear_model import LogisticRegression
 from sklearn.mixture import GaussianMixture
-
 from .frozen_atlas import AUS, EXPRESSIONS, PRIORS
 
 
@@ -66,7 +56,7 @@ def select_pairs(X, expr, args):
         for p in ij:
             if s_e[p] < args.min_support:
                 continue
-            c = pmi_e[p] - max(per_e[o][1][p] for o in EXPRESSIONS if o != e)  # Eq. 18
+            c = pmi_e[p] - max(per_e[o][1][p] for o in EXPRESSIONS if o != e)  
             if c > 0 and np.isfinite(c):
                 rows.append((s_e[p] * c, p, e))
         chosen += sorted(rows, reverse=True)[:args.top_n]
@@ -83,7 +73,6 @@ def select_pairs(X, expr, args):
                            "score": supp[i, j] * pmi[i, j], "selected_by": "|".join(s),
                            "community": community[i] if community[i] == community[j] else -1}
                           for (i, j), s in sources.items()])
-    # keep the highest-scoring pairs of each community; pairs that connect two communities are not representative of either
     table = table.sort_values("score", ascending=False)
     table["kept"] = (table.community >= 0) & (table.groupby("community").cumcount() < args.pairs_per_community)
     return table
@@ -123,7 +112,7 @@ def main():
     for n, e in enumerate(EXPRESSIONS):
         part = nodes[n * len(AUS):(n + 1) * len(AUS)]
         J = np.stack([r for _, r in part])
-        J = 0.5 * (J + J.T)  # Eq. 10
+        J = 0.5 * (J + J.T)  
         mrf[e] = {"theta": {a: float(part[k][0]) for k, a in enumerate(AUS)},
                   "J": {a: {b: float(J[i, j]) for j, b in enumerate(AUS)} for i, a in enumerate(AUS)}}
     save("mrf_p_au_given_e.json", mrf)
