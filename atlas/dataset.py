@@ -4,9 +4,7 @@ import math
 import os
 import re
 from concurrent.futures import ProcessPoolExecutor
-
 import numpy as np
-
 from .frozen_atlas import AUS, EXPRESSIONS
 
 NAMES = {e.lower(): i for i, e in enumerate(EXPRESSIONS)}
