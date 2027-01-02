@@ -1,8 +1,3 @@
-"""AffectAtlas inference: reference image + driving audio -> emotion-aware talking-face video.
-
-Wav2Vec2 -> Audio2Affect (3-layer MLP) -> affect tokens -> Diffusion UNet (emotion-aware audio-visual module).
-A discrete emotion2vec label is also used in the emotion-adaptive normalization.
-"""
 import argparse
 import logging
 import os
