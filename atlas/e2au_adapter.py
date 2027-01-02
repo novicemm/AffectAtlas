@@ -1,13 +1,12 @@
 """EXP -> AU: MRF marginals p(au_k = 1 | e), corrected in logit space."""
 import torch.nn as nn
-
 from .residual_adapter import ResidualAdapter, logit
 
 
 class ExpToAU(nn.Module):
     def __init__(self, atlas, hidden=32):
         super().__init__()
-        self.atlas = [atlas]  # in a list: the frozen atlas is shared and not a sub-module
+        self.atlas = [atlas] 
         self.adapter = ResidualAdapter(17, hidden, norm_input=True)
 
     def base(self, x):
