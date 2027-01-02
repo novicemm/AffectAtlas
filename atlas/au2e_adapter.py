@@ -7,7 +7,7 @@ from .residual_adapter import ResidualAdapter
 class AUToExp(nn.Module):
     def __init__(self, atlas, hidden=32):
         super().__init__()
-        self.atlas = [atlas]  # in a list: the frozen atlas is shared and not a sub-module
+        self.atlas = [atlas]  
         self.adapter = ResidualAdapter(7, hidden, norm_input=True)
 
     def base(self, x):
